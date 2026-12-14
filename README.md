@@ -33,4 +33,4 @@ docker buildx build \
   .
 ```
 
-The image runs `alembic upgrade head` before starting the API. Runtime secrets and provider credentials must be supplied by the deployment environment and must never be built into the image.
+The image idempotently creates the configured application database and installs the `vector` extension in both PostgreSQL databases before running `alembic upgrade head` and starting the API. The configured PostgreSQL role must be allowed to create the application database and extensions. Runtime secrets and provider credentials must be supplied by the deployment environment and must never be built into the image.

@@ -7,8 +7,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY --from=mem0-server . ./
 COPY start.py /app/dac-start.py
+COPY init_db.py /app/dac-init-db.py
 
 EXPOSE 8000
 ENV PYTHONUNBUFFERED=1
 
-CMD ["sh", "-c", "alembic upgrade head && exec python /app/dac-start.py"]
+CMD ["sh", "-c", "python /app/dac-init-db.py && alembic upgrade head && exec python /app/dac-start.py"]
